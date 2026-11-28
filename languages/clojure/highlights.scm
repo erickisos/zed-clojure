@@ -23,6 +23,13 @@
 ;; including the discarded form's contents.
 (dis_expr) @comment
 
+;; (comment ...) is the idiomatic macro-based equivalent of #_: its body is
+;; never evaluated, so highlight the whole call like a comment too.
+(list_lit
+  .
+  (sym_lit) @_head
+  (#eq? @_head "comment")) @comment
+
 ;; Treat quasiquotation as operators for the purpose of highlighting.
 
 [
